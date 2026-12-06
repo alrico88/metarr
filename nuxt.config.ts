@@ -7,7 +7,9 @@ export default defineNuxtConfig({
     "@vite-pwa/nuxt",
     "nuxt-umami",
     "@nuxt/fonts",
+    "@nuxtjs/sitemap",
   ],
+
   app: {
     head: {
       title: "metarr",
@@ -16,16 +18,17 @@ export default defineNuxtConfig({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "theme-color", content: "#ebf4f5" },
         { name: "author", content: "Alberto Rico" },
-        {
-          name: "google-site-verification",
-          content: "nc0pKffQdhm679g_eXEQhjK-NzBM8ZbyFQLR9ZMeJtc",
-        },
       ],
       link: [{ rel: "icon", type: "image/png", href: "/icon.png" }],
     },
   },
 
   css: ["~/assets/css/main.css"],
+
+  site: {
+    url: "https://metarr.alrico.dev",
+    name: "metarr",
+  },
 
   colorMode: {
     storageKey: "nuxt-color-mode",
@@ -91,6 +94,12 @@ export default defineNuxtConfig({
     client: {
       installPrompt: true,
     },
+  },
+
+  sitemap: {
+    sources: ["/api/__sitemap__/urls"],
+    // Station list changes as METARs come and go; regenerate hourly.
+    cacheMaxAgeSeconds: 3600,
   },
 
   umami: {
