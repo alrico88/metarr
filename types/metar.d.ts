@@ -77,3 +77,11 @@ declare interface MapStation {
   visibility_mi?: number;
   wx?: string;
 }
+
+declare interface StationSummary {
+  icao: string;
+  flight_category: string;
+  wind_kt?: number;
+  wind_dir_degrees?: number;
+  temp_c?: number;
+}

@@ -35,7 +35,6 @@ export default defineNuxtConfig({
   },
 
   runtimeConfig: {
-    apiToken: "",
     airApiUrl: "https://airapi.vercel.app/api",
     redisHost: "",
     redisPort: "",

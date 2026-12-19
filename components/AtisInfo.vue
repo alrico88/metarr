@@ -27,7 +27,7 @@ div(v-if="entries.length")
   .flex.flex-col.gap-2
     u-alert(
       v-for="entry of entries",
-      :key="entry.type",
+      :key="`${entry.type}-${entry.code}-${entry.time}`",
       color="primary",
       variant="subtle"
     )

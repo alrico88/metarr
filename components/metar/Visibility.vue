@@ -12,21 +12,19 @@ u-card
         :style="{ color: cavok ? 'green' : 'red' }",
         size="30"
       )
-      .font-mono(v-else) {{ row.value }}
+      .font-mono(v-else) {{ row.value }}{{ row.title === "Distance" && row.value !== "–" ? ` ${unitLabel}` : "" }}
 </template>
 
 <script setup lang="ts">
-import { processNumber } from "number-helper-functions";
-
 const props = defineProps<{
   metar: IMetar;
 }>();
 
 type DistanceUnit = "meters" | "miles";
 
-const units = ref<DistanceUnit>("meters");
+const units = useLocalStorage<DistanceUnit>("metarr:visibility-units", "meters", { initOnMounted: true });
 
-const visibility = computed(() => props.metar.visibility[units.value]);
+const visibility = computed(() => props.metar.visibility?.[units.value] ?? props.metar.visibility?.[units.value === "meters" ? "meters_text" : "miles_text"] ?? "–");
 
 const unitOpts = [
   {
@@ -38,6 +36,8 @@ const unitOpts = [
     value: "miles",
   },
 ];
+
+const unitLabel = computed(() => (units.value === "meters" ? "m" : "SM"));
 
 const cavok = computed(() => props.metar.raw_parts.includes("CAVOK"));
 

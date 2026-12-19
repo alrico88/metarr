@@ -10,6 +10,10 @@ const storage = useStorage("metarr");
 const cacheKey = "all-metars-v2";
 
 const ONE_WEEK_IN_SECONDS = 604800;
+const L1_TTL_MS = 45_000;
+let l1Data: MetarStoreData[] | undefined;
+let l1Expires = 0;
+let inFlight: Promise<MetarStoreData[]> | undefined;
 
 export function parseMetarString(metar: string): IMetar {
   return metarParser(metar);
@@ -24,6 +28,17 @@ interface MetarStoreData {
   wind_kt?: number;
   visibility_mi?: number;
   wx?: string;
+  temp_c?: number;
+  wind_dir_degrees?: number;
+}
+
+function parseFiniteNumber(value: unknown): number | undefined {
+  if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) {
+    return undefined;
+  }
+
+  const num = Number(value);
+  return Number.isFinite(num) ? num : undefined;
 }
 
 async function fetchAndStoreMetarData() {
@@ -31,6 +46,7 @@ async function fetchAndStoreMetarData() {
     "https://aviationweather.gov/data/cache/metars.cache.csv",
     {
       responseType: "text",
+      timeout: 10_000,
     },
   );
 
@@ -39,29 +55,58 @@ async function fetchAndStoreMetarData() {
     skipEmptyLines: true,
   });
 
-  const data = parsed.data.map(d => ({
-    station_id: d.station_id,
-    raw_text: d.raw_text,
-    latitude: Number(d.latitude),
-    longitude: Number(d.longitude),
-    flight_category: d.flight_category,
-    // Gusts count: the filter is about the strongest wind seen.
-    wind_kt: Math.max(Number(d.wind_speed_kt) || 0, Number(d.wind_gust_kt) || 0),
-    visibility_mi: parseFloat(String(d.visibility_statute_mi)),
-    wx: String(d.wx_string ?? ""),
-  }));
+  const data = parsed.data.flatMap((d) => {
+    const latitude = parseFiniteNumber(d.latitude);
+    const longitude = parseFiniteNumber(d.longitude);
+
+    if (!is.nonEmptyStringAndNotWhitespace(d.station_id) || latitude === undefined || longitude === undefined) {
+      return [];
+    }
+
+    return [{
+      station_id: d.station_id,
+      raw_text: d.raw_text,
+      latitude,
+      longitude,
+      flight_category: d.flight_category,
+      // Gusts count: the filter is about the strongest wind seen.
+      wind_kt: Math.max(parseFiniteNumber(d.wind_speed_kt) ?? 0, parseFiniteNumber(d.wind_gust_kt) ?? 0),
+      visibility_mi: parseFloat(String(d.visibility_statute_mi)),
+      wx: String(d.wx_string ?? ""),
+      temp_c: parseFiniteNumber(d.temp_c),
+      wind_dir_degrees: parseFiniteNumber(d.wind_dir_degrees),
+    }];
+  });
 
   await storage.setItem(cacheKey, data, {
     ttl: 5 * 60,
   });
 
+  l1Data = data;
+  l1Expires = Date.now() + L1_TTL_MS;
   return data;
 }
 
-async function getAllMetarData() {
-  const stored = await storage.getItem<MetarStoreData[]>(cacheKey);
-
-  return stored || fetchAndStoreMetarData();
+export async function getAllMetarData() {
+  if (l1Data && Date.now() < l1Expires) return l1Data;
+  if (inFlight) return inFlight;
+  inFlight = (async () => {
+    try {
+      const stored = await storage.getItem<MetarStoreData[]>(cacheKey);
+      if (stored?.length) {
+        l1Data = stored;
+        l1Expires = Date.now() + L1_TTL_MS;
+        return stored;
+      }
+      return await fetchAndStoreMetarData();
+    } catch (error) {
+      if (l1Data?.length) return l1Data;
+      const stored = await storage.getItem<MetarStoreData[]>(cacheKey).catch(() => undefined);
+      if (stored?.length) return stored;
+      throw error;
+    } finally { inFlight = undefined; }
+  })();
+  return inFlight;
 }
 
 export async function getMetar(icao: string): Promise<IMetar> {
@@ -79,27 +124,33 @@ export async function getMetar(icao: string): Promise<IMetar> {
   return parseMetarString(icaoData.raw_text);
 }
 
-const getStationNames = defineCachedFunction(
-  async (icaos: string[]): Promise<Record<string, string>> => {
-    const stations = await $fetch<StationInfo[]>(
-      "https://aviationweather.gov/api/data/stationinfo",
-      {
-        query: {
-          ids: icaos.join(","),
-          format: "json",
-        },
-      },
-    );
+async function getStationNames(icaos: string[]): Promise<Record<string, string>> {
+  const names: Record<string, string> = {};
+  const missing: string[] = [];
+  await Promise.all(icaos.map(async (icao) => {
+    const name = await storage.getItem<string>(`station-name:${icao}`);
+    if (name) names[icao] = name;
+    else missing.push(icao);
+  }));
+  if (missing.length) {
+    try {
+      const stations = await $fetch<StationInfo[]>("https://aviationweather.gov/api/data/stationinfo", {
+        timeout: 10_000,
+        query: { ids: missing.join(","), format: "json" },
+      });
 
-    return Object.fromEntries(stations.map(d => [d.icaoId, d.site]));
-  },
-  {
-    name: "station-names",
-    maxAge: ONE_WEEK_IN_SECONDS,
-    getKey: (icaos: string[]) =>
-      orderBy(icaos, [identity], ["asc"]).join("-"),
-  },
-);
+      if (Array.isArray(stations)) {
+        await Promise.all(stations.map(async (station) => {
+          names[station.icaoId] = station.site;
+          await storage.setItem(`station-name:${station.icaoId}`, station.site, { ttl: ONE_WEEK_IN_SECONDS });
+        }));
+      }
+    } catch {
+      // Fall back to station IDs when stationinfo is unavailable.
+    }
+  }
+  return names;
+}
 
 export async function getNearestStations(
   latitude: number,
@@ -185,6 +236,7 @@ export async function getAvailableIcaos() {
 
 export async function getTaf(icao: string): Promise<string> {
   const taf = await $fetch<string>("https://aviationweather.gov/api/data/taf", {
+    timeout: 10_000,
     query: {
       ids: icao.toUpperCase(),
       format: "raw",

@@ -35,7 +35,6 @@
     "@vueuse/nuxt": "^15.0.0",
     "@yeger/vue-masonry-wall": "^6.1.4",
     "aewx-metar-parser": "^3.0.2",
-    "arr-helper-functions": "^2.1.1",
     "array-fm": "^1.1.1",
     "cheap-ruler": "^4.1.1",
     "dayjs": "^1.11.23",
@@ -45,7 +44,7 @@
     "nuxt-umami": "^3.2.1",
     "papaparse": "^5.7.0",
     "tailwindcss": "^4.3.3",
-    "zod": "^4.6.7"
+    "valibot": "^1.6.0"
   },
   "packageManager": "pnpm@8.10.2+sha1.e0b68270e89c817ff88b7be62466a2128c53af02"
 }

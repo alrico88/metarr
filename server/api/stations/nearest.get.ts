@@ -1,16 +1,15 @@
-import z from "zod";
+import * as v from "valibot";
 
-const nearestSchema = z.object({
-  latitude: z.coerce.number().min(-90).max(90),
-  longitude: z.coerce.number().min(-180).max(180),
-  amount: z.coerce.number().min(10).max(30),
+const nearestSchema = v.object({
+  latitude: v.pipe(finiteQueryNumber, v.minValue(-90), v.maxValue(90)),
+  longitude: v.pipe(finiteQueryNumber, v.minValue(-180), v.maxValue(180)),
+  amount: v.pipe(finiteQueryNumber, v.minValue(10), v.maxValue(30)),
 });
 
 export default defineEventHandler(async (event) => {
-  const { latitude, longitude, amount } = await getValidatedQuery(
-    event,
-    query => nearestSchema.parse(query),
-  );
-
-  return getNearestStations(latitude, longitude, amount);
+  const result = v.safeParse(nearestSchema, getQuery(event));
+  if (!result.success) {
+    throw createError({ statusCode: 400, message: "Invalid nearest station query" });
+  }
+  return getNearestStations(result.output.latitude, result.output.longitude, result.output.amount);
 });

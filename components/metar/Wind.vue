@@ -9,7 +9,7 @@ const props = defineProps<{
   airportInfo: Airport | null;
 }>();
 
-const windUnits = shallowRef<"kts" | "mps">("kts");
+const windUnits = useLocalStorage<"kts" | "mps">("metarr:wind-units", "kts", { initOnMounted: true });
 
 const windUnitsOpts = [
   {
@@ -103,8 +103,10 @@ function reciprocalIdent(ident: string): string {
 }
 
 // Both ends of a physical runway share a row.
+const airportMatches = computed(() => props.airportInfo?.icao === props.metar.icao);
+const rawGust = computed(() => props.metar.wind[`gust_${windUnits.value}`]);
 const runwayStrips = computed(() => {
-  const remaining = [...(props.airportInfo?.runways ?? [])];
+  const remaining = [...(airportMatches.value ? props.airportInfo?.runways ?? [] : [])];
   const strips: Runway[][] = [];
 
   while (remaining.length) {
@@ -151,13 +153,7 @@ const runwayInfo = computed(() => {
   });
 });
 
-const favoredEnd = computed(
-  () =>
-    maxBy(
-      runwayInfo.value.filter(d => d.headwind !== null),
-      d => d.headwind as number,
-    )?.bestEnd,
-);
+const maxHeadwind = computed(() => Math.max(...runwayInfo.value.map(d => d.headwind ?? -Infinity)));
 
 function formatHeadwind(value: unknown): string {
   if (!is.number(value)) {
@@ -190,11 +186,11 @@ u-card
     .flex.items-center.justify-between.gap-2
       div #[icon(name="bi:wind")] Wind
       simple-chooser(:options="windUnitsOpts", v-model="windUnits")
-  .grid.grid-cols-3.gap-4.p-4
+  .grid.gap-4.p-4(:class="is.number(rawGust) && rawGust > 0 ? 'grid-cols-3' : 'grid-cols-2'")
     div
       h5.mb-1.text-lg.font-bold Speed:
       .font-mono {{ windSpeed }} {{ windUnitsText }}
-    div
+    div(v-if="is.number(rawGust) && rawGust > 0")
       h5.mb-1.text-lg.font-bold Gusting to:
       .font-mono {{ gustsSpeed }} {{ windUnitsText }}
     div
@@ -209,10 +205,10 @@ u-card
     template(#cell(ident)="{ value, item }")
       .flex.items-center.gap-2
         div {{ value }}
-        u-badge(v-if="hasDirectionalWind && item.bestEnd === favoredEnd", color="success", variant="subtle", :label="`Favored: ${item.bestEnd}`")
+        u-badge(v-if="hasDirectionalWind && item.headwind !== null && item.headwind === maxHeadwind", color="success", variant="subtle", :label="`Favored: ${item.bestEnd}`")
     template(#cell(windDirection)="{ value }")
       div(v-if="value !== null")
-        heading-arrow(:azimuth="asNumber(value)")
+        heading-arrow(:azimuth="asNumber(value)", :label="`Wind from ${windFrom}; runway-relative direction ${value} degrees`")
       div(v-else) –
     template(#cell(headwind)="{ value }")
       .font-mono.whitespace-nowrap {{ formatHeadwind(value) }}

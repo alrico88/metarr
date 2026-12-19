@@ -7,6 +7,7 @@ u-card
 </template>
 
 <script setup lang="ts">
+import is from "@sindresorhus/is";
 import { processNumber } from "number-helper-functions";
 
 const props = defineProps<{
@@ -14,7 +15,7 @@ const props = defineProps<{
 }>();
 
 const rows = computed(() => [
-  { title: "Inches", value: processNumber(props.metar.barometer.hg) },
-  { title: "Millibars", value: processNumber(props.metar.barometer.mb) },
+  { title: "Inches", value: is.number(props.metar.barometer.hg) ? processNumber(props.metar.barometer.hg) : "–" },
+  { title: "Millibars", value: is.number(props.metar.barometer.mb) ? processNumber(props.metar.barometer.mb) : "–" },
 ]);
 </script>

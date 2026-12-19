@@ -1,16 +1,16 @@
-import z from "zod";
+import * as v from "valibot";
 
-const boundsSchema = z.object({
-  west: z.coerce.number().min(-180).max(180),
-  south: z.coerce.number().min(-90).max(90),
-  east: z.coerce.number().min(-180).max(180),
-  north: z.coerce.number().min(-90).max(90),
+const boundsSchema = v.object({
+  west: v.pipe(finiteQueryNumber, v.minValue(-180), v.maxValue(180)),
+  south: v.pipe(finiteQueryNumber, v.minValue(-90), v.maxValue(90)),
+  east: v.pipe(finiteQueryNumber, v.minValue(-180), v.maxValue(180)),
+  north: v.pipe(finiteQueryNumber, v.minValue(-90), v.maxValue(90)),
 });
 
 export default defineEventHandler(async (event) => {
-  const { west, south, east, north } = await getValidatedQuery(event, query =>
-    boundsSchema.parse(query),
-  );
-
-  return getStationsInBounds(west, south, east, north);
+  const result = v.safeParse(boundsSchema, getQuery(event));
+  if (!result.success) {
+    throw createError({ statusCode: 400, message: "Invalid bounds" });
+  }
+  return getStationsInBounds(result.output.west, result.output.south, result.output.east, result.output.north);
 });

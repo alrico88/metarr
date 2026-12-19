@@ -2,14 +2,15 @@
 u-container
   .flex.flex-col.gap-4
     airport-info(
+      :key="icao",
       :icao="icao",
       :data="airportData",
       :pending="pending",
       :error="error != null"
     )
-    metar-info(:icao="icao", :airport-info="airportData")
-    taf-info(:icao="icao")
-    atis-info(:icao="icao")
+    metar-info(:key="icao", :icao="icao", :airport-info="airportData")
+    taf-info(:key="icao", :icao="icao")
+    atis-info(:key="icao", :icao="icao")
 </template>
 
 <script setup lang="ts">

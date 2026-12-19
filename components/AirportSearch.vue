@@ -43,9 +43,10 @@ watch(
   () => route.params.icao,
   (val) => {
     if (is.falsy(val)) {
+      icao.value = "";
+      selected.value = undefined;
       return;
     }
-
     icao.value = val as string;
   },
   {
@@ -72,7 +73,9 @@ const filteredSuggestions = computed(() => {
 });
 
 function goToMetar() {
-  navigateTo(`/metar/${icao.value.trim()}`);
+  const value = icao.value.trim();
+  if (!value) return;
+  navigateTo(`/metar/${value}`);
 }
 
 function onSelect(value?: string) {

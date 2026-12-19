@@ -10,10 +10,10 @@ dependencies:
     version: 9.0.1(maplibre-gl@6.16.0)(vue@3.5.44)
   '@nuxt/ui':
     specifier: ^4.12.0
-    version: 4.12.0(@tiptap/core@3.32.2)(@tiptap/extension-bubble-menu@3.32.2)(@tiptap/extension-code@3.32.2)(@tiptap/extension-collaboration@3.32.2)(@tiptap/extension-drag-handle-vue-3@3.32.2)(@tiptap/extension-drag-handle@3.32.2)(@tiptap/extension-floating-menu@3.32.2)(@tiptap/extension-horizontal-rule@3.32.2)(@tiptap/extension-image@3.32.2)(@tiptap/extension-mention@3.32.2)(@tiptap/extension-node-range@3.32.2)(@tiptap/extension-placeholder@3.32.2)(@tiptap/markdown@3.32.2)(@tiptap/pm@3.32.2)(@tiptap/starter-kit@3.32.2)(@tiptap/suggestion@3.32.2)(@tiptap/vue-3@3.32.2)(embla-carousel@8.6.0)(rolldown@1.2.16)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@8.3.5)(vue@3.5.44)(zod@4.6.7)
+    version: 4.12.0(@tiptap/core@3.32.2)(@tiptap/extension-bubble-menu@3.32.2)(@tiptap/extension-code@3.32.2)(@tiptap/extension-collaboration@3.32.2)(@tiptap/extension-drag-handle-vue-3@3.32.2)(@tiptap/extension-drag-handle@3.32.2)(@tiptap/extension-floating-menu@3.32.2)(@tiptap/extension-horizontal-rule@3.32.2)(@tiptap/extension-image@3.32.2)(@tiptap/extension-mention@3.32.2)(@tiptap/extension-node-range@3.32.2)(@tiptap/extension-placeholder@3.32.2)(@tiptap/markdown@3.32.2)(@tiptap/pm@3.32.2)(@tiptap/starter-kit@3.32.2)(@tiptap/suggestion@3.32.2)(@tiptap/vue-3@3.32.2)(embla-carousel@8.6.0)(rolldown@1.2.16)(tailwindcss@4.3.3)(typescript@5.9.3)(valibot@1.6.0)(vite@8.3.5)(vue@3.5.44)
   '@nuxtjs/sitemap':
     specifier: ^9.3.0
-    version: 9.3.0(@nuxt/schema@4.6.3)(nuxt@4.6.3)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7)
+    version: 9.3.0(@nuxt/schema@4.6.3)(nuxt@4.6.3)(rolldown@1.2.16)(valibot@1.6.0)(vue@3.5.44)
   '@sindresorhus/is':
     specifier: ^8.1.0
     version: 8.1.0
@@ -29,9 +29,6 @@ dependencies:
   aewx-metar-parser:
     specifier: ^3.0.2
     version: 3.0.2
-  arr-helper-functions:
-    specifier: ^2.1.1
-    version: 2.1.1
   array-fm:
     specifier: ^1.1.1
     version: 1.1.1
@@ -59,9 +56,9 @@ dependencies:
   tailwindcss:
     specifier: ^4.3.3
     version: 4.3.3
-  zod:
-    specifier: ^4.6.7
-    version: 4.6.7
+  valibot:
+    specifier: ^1.6.0
+    version: 1.6.0(typescript@5.9.3)
 
 devDependencies:
   '@nuxt/eslint':
@@ -3109,7 +3106,7 @@ packages:
       rc9: 3.1.0
       std-env: 4.3.0
 
-  /@nuxt/ui@4.12.0(@tiptap/core@3.32.2)(@tiptap/extension-bubble-menu@3.32.2)(@tiptap/extension-code@3.32.2)(@tiptap/extension-collaboration@3.32.2)(@tiptap/extension-drag-handle-vue-3@3.32.2)(@tiptap/extension-drag-handle@3.32.2)(@tiptap/extension-floating-menu@3.32.2)(@tiptap/extension-horizontal-rule@3.32.2)(@tiptap/extension-image@3.32.2)(@tiptap/extension-mention@3.32.2)(@tiptap/extension-node-range@3.32.2)(@tiptap/extension-placeholder@3.32.2)(@tiptap/markdown@3.32.2)(@tiptap/pm@3.32.2)(@tiptap/starter-kit@3.32.2)(@tiptap/suggestion@3.32.2)(@tiptap/vue-3@3.32.2)(embla-carousel@8.6.0)(rolldown@1.2.16)(tailwindcss@4.3.3)(typescript@5.9.3)(vite@8.3.5)(vue@3.5.44)(zod@4.6.7):
+  /@nuxt/ui@4.12.0(@tiptap/core@3.32.2)(@tiptap/extension-bubble-menu@3.32.2)(@tiptap/extension-code@3.32.2)(@tiptap/extension-collaboration@3.32.2)(@tiptap/extension-drag-handle-vue-3@3.32.2)(@tiptap/extension-drag-handle@3.32.2)(@tiptap/extension-floating-menu@3.32.2)(@tiptap/extension-horizontal-rule@3.32.2)(@tiptap/extension-image@3.32.2)(@tiptap/extension-mention@3.32.2)(@tiptap/extension-node-range@3.32.2)(@tiptap/extension-placeholder@3.32.2)(@tiptap/markdown@3.32.2)(@tiptap/pm@3.32.2)(@tiptap/starter-kit@3.32.2)(@tiptap/suggestion@3.32.2)(@tiptap/vue-3@3.32.2)(embla-carousel@8.6.0)(rolldown@1.2.16)(tailwindcss@4.3.3)(typescript@5.9.3)(valibot@1.6.0)(vite@8.3.5)(vue@3.5.44):
     resolution: {integrity: sha512-e5g3RiFHTQc+PzBFZogpPLNetAMJDWq+5GPVUK88jIBgm/jnxYqMgbvyhfuLdL7spvyjA5ow5TtvIQVEAs3AMA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     peerDependencies:
@@ -3232,9 +3229,9 @@ packages:
       unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.2.16)(rollup@4.67.3)(vite@8.3.5)
       unplugin-auto-import: 21.1.0(@nuxt/kit@4.6.3)(@vueuse/core@14.4.0)(rolldown@1.2.16)(vite@8.3.5)
       unplugin-vue-components: 32.1.0(@nuxt/kit@4.6.3)(rolldown@1.2.16)(vite@8.3.5)(vue@3.5.44)
+      valibot: 1.6.0(typescript@5.9.3)
       vaul-vue: 0.4.1(reka-ui@2.11.0)(vue@3.5.44)
       vue-component-type-helpers: 3.3.14
-      zod: 4.6.7
     transitivePeerDependencies:
       - '@azure/app-configuration'
       - '@azure/cosmos'
@@ -3428,7 +3425,7 @@ packages:
       - unplugin
     dev: false
 
-  /@nuxtjs/sitemap@9.3.0(@nuxt/schema@4.6.3)(nuxt@4.6.3)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7):
+  /@nuxtjs/sitemap@9.3.0(@nuxt/schema@4.6.3)(nuxt@4.6.3)(rolldown@1.2.16)(valibot@1.6.0)(vue@3.5.44):
     resolution: {integrity: sha512-BDEd12OBWkXjMoadXcfAYT7vZJP0GnSySj2UnLlugKVLm4/htB4He3QKX84KDn9YZ6mrwKQtkZkgfJMUR3VGvw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
@@ -3445,8 +3442,8 @@ packages:
       consola: 3.4.2
       defu: 6.1.7
       nuxt: 4.6.3(@vue/compiler-sfc@3.5.44)(acorn@8.19.0)(eslint@10.14.0)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.5)
-      nuxt-site-config: 5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7)
-      nuxtseo-shared: 6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7)
+      nuxt-site-config: 5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)
+      nuxtseo-shared: 6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)
       ofetch: 1.5.1
       ohash: 2.0.12
       oxc-parser: 0.157.0
@@ -3455,7 +3452,7 @@ packages:
       sitemapd: 0.2.4
       ufo: 1.6.4
       ultrahtml: 1.7.0
-      zod: 4.6.7
+      valibot: 1.6.0(typescript@5.9.3)
     transitivePeerDependencies:
       - '@nuxt/schema'
       - '@oxc-project/types'
@@ -5763,13 +5760,6 @@ packages:
       tslib: 2.9.1
     dev: false
 
-  /arr-helper-functions@2.1.1:
-    resolution: {integrity: sha512-LfH32m9it0x834IsKYQHkjat34rFJGtKuNuLvgW5qTUM4J6dG0YqgMQnTduMcPRlVW8BZk+08xeNj74gFEClEA==}
-    engines: {node: '>=16'}
-    dependencies:
-      array-types-counter: 1.0.1
-    dev: false
-
   /array-buffer-byte-length@1.0.2:
     resolution: {integrity: sha512-LHE+8BuR7RYGDKvnrmcuSq3tDcKv9OFEXQt/HpbZhY7V6h0zlUXutnAD82GiFx9rdieCMjkvtcsPqBwgUl1Iiw==}
     engines: {node: '>= 0.4'}
@@ -5780,15 +5770,6 @@ packages:
 
   /array-fm@1.1.1:
     resolution: {integrity: sha512-QgPluJV/0ncAPi6H9Qc+WUghOTmFG9fp+0lCtVh89YWeqtTVTZtBTPvCRAAdWBjo4VeGQMpRne0zrEI5kop0AA==}
-    dev: false
-
-  /array-types-counter@1.0.1:
-    resolution: {integrity: sha512-JH6OPnQHZKrHjIK93NteVj37DAgofsqnUP/DIp/sS3+cEQuHeudv6c4v1+bSRir+Xq/IluRRuVkKX7pDgzOx0Q==}
-    engines: {node: '>=10'}
-    dependencies:
-      lodash: 4.18.1
-      lodash-es: 4.18.1
-      number-helper-functions: 4.1.1
     dev: false
 
   /arraybuffer.prototype.slice@1.0.4:
@@ -8732,10 +8713,6 @@ packages:
       p-locate: 6.0.0
     dev: true
 
-  /lodash-es@4.18.1:
-    resolution: {integrity: sha512-J8xewKD/Gk22OZbhpOVSwcs60zhd95ESDwezOFuA3/099925PdHJ7OFHNTGtajL3AlZkykD32HykiMo+BIBI8A==}
-    dev: false
-
   /lodash.debounce@4.0.8:
     resolution: {integrity: sha512-FT1yDzDYEoYWhnSGnpE/4Kj1fLZkDFyqRb7fNt6FdYOSxlUWAtp42Eh6Wb0rGIv/m9Bgo7x4GhQbm5Ys4SG5ow==}
     dev: true
@@ -9229,7 +9206,7 @@ packages:
       - vue
     dev: false
 
-  /nuxt-site-config@5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7):
+  /nuxt-site-config@5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44):
     resolution: {integrity: sha512-BzgJTrpystpqkONXqPAjPCCbmUg7th1iTgHi0UofFnXhb6+Piw7DeC3xrSlJYN9RiGSmlftevpo5Z0cl5D6viQ==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
@@ -9242,7 +9219,7 @@ packages:
       defu: 6.1.7
       nuxt: 4.6.3(@vue/compiler-sfc@3.5.44)(acorn@8.19.0)(eslint@10.14.0)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.5)
       nuxt-site-config-kit: 5.1.1(@nuxt/schema@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)
-      nuxtseo-shared: 6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7)
+      nuxtseo-shared: 6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)
       site-config-stack: 5.1.1(vue@3.5.44)
       ufo: 1.6.4
       vue: 3.5.44(typescript@5.9.3)
@@ -9432,7 +9409,7 @@ packages:
       - xml2js
       - yaml
 
-  /nuxtseo-shared@6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7):
+  /nuxtseo-shared@6.0.6(@nuxt/schema@4.6.3)(nuxt-site-config@5.1.1)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44):
     resolution: {integrity: sha512-LsHVFNPVrzjJl8yKi41mERR68ZwLRILubQXzsVD8I5SCskQcVGzXEjiiCxDp+YAf3m1excsDLnyAmEYTq1/Z6Q==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
@@ -9452,13 +9429,12 @@ packages:
       consola: 3.4.2
       defu: 6.1.7
       nuxt: 4.6.3(@vue/compiler-sfc@3.5.44)(acorn@8.19.0)(eslint@10.14.0)(rolldown@1.2.16)(typescript@5.9.3)(vite@8.3.5)
-      nuxt-site-config: 5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)(zod@4.6.7)
+      nuxt-site-config: 5.1.1(@nuxt/schema@4.6.3)(nuxt@4.6.3)(oxc-parser@0.157.0)(rolldown@1.2.16)(vue@3.5.44)
       ofetch: 1.5.1
       radix3: 1.1.2
       std-env: 4.3.0
       ufo: 1.6.4
       vue: 3.5.44(typescript@5.9.3)
-      zod: 4.6.7
     transitivePeerDependencies:
       - confbox
       - dotenv
@@ -11647,6 +11623,17 @@ packages:
   /util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
+  /valibot@1.6.0(typescript@5.9.3):
+    resolution: {integrity: sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==}
+    peerDependencies:
+      typescript: '>=5'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+    dependencies:
+      typescript: 5.9.3
+    dev: false
+
   /vaul-vue@0.4.1(reka-ui@2.11.0)(vue@3.5.44):
     resolution: {integrity: sha512-A6jOWOZX5yvyo1qMn7IveoWN91mJI5L3BUKsIwkg6qrTGgHs1Sb1JF/vyLJgnbN1rH4OOOxFbtqL9A46bOyGUQ==}
     peerDependencies:
@@ -12359,3 +12346,4 @@ packages:
 
   /zod@4.6.7:
     resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
+    dev: true

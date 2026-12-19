@@ -71,7 +71,12 @@ const {
   refresh,
 } = useLazyFetch<IMetar>(() => `/api/airport/${props.icao}/metar`);
 
-useIntervalFn(refresh, REFRESH_INTERVAL_MS);
+const visibilityState = useDocumentVisibility();
+const { pause, resume } = useIntervalFn(refresh, REFRESH_INTERVAL_MS, { immediate: visibilityState.value === "visible" });
+watch(visibilityState, (state) => {
+  if (state === "visible") resume();
+  else pause();
+});
 
 const notFound = computed(() => isClientError(error.value?.statusCode));
 

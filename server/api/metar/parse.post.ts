@@ -1,11 +1,12 @@
+import * as v from "valibot";
 import { parseMetarString } from "~/server/utils/metar";
 
-export default defineEventHandler<{
-  body: {
-    metar: string;
-  };
-}>(async (event) => {
-  const { metar } = await readBody(event);
+const bodySchema = v.object({ metar: v.pipe(v.string(), v.nonEmpty()) });
 
-  return parseMetarString(metar);
+export default defineEventHandler(async (event) => {
+  const result = v.safeParse(bodySchema, await readBody(event));
+  if (!result.success) {
+    throw createError({ statusCode: 400, message: "Invalid METAR body" });
+  }
+  return parseMetarString(result.output.metar);
 });

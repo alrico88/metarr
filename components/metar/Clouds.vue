@@ -30,6 +30,10 @@ function cloudFormatter(condition: string): string {
     SCT: "Scattered",
     OVC: "Overcast",
     NSC: "No significant cloud",
+    CLR: "Clear below 12,000 ft",
+    VV: "Vertical visibility",
+    NCD: "No cloud detected",
+    OVX: "Overcast obscured",
   };
 
   return get(conditionTranslations, condition, condition);

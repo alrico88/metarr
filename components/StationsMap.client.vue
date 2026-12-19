@@ -159,6 +159,7 @@ function toggleCondition(value: string) {
 }
 
 const stations = shallowRef<MapStation[]>([]);
+const stationsByIcao = computed(() => new Map(stations.value.map(station => [station.icao, station])));
 const visibleStations = computed(() => {
   const tests = CONDITIONS.filter(c => conditions.value.includes(c.value));
   return stations.value.filter(
@@ -266,7 +267,7 @@ function onLoad(e: { map: MaplibreMap }) {
 // Layer events are MapLibre's own events, so `target` is the map.
 function onHover(e: MapLayerMouseEvent) {
   const icao = e.features?.[0]?.properties?.icao;
-  const station = stations.value.find(s => s.icao === icao) ?? null;
+  const station = stationsByIcao.value.get(icao) ?? null;
 
   if (station?.icao === hovered.value?.icao) {
     return;
