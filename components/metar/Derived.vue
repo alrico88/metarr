@@ -8,35 +8,17 @@ const props = defineProps<{
 }>();
 
 const FOG_RISK_SPREAD_C = 2;
-
-const spread = computed(
-  () => props.metar.temperature.celsius - props.metar.dewpoint.celsius,
-);
-
-const fogRisk = computed(() => spread.value <= FOG_RISK_SPREAD_C);
-
-const elevation = computed(() => props.airportInfo?.elevation);
-
-const pressureAlt = computed(() =>
-  is.number(elevation.value)
-    ? `${Math.round(pressureAltitude(elevation.value, props.metar.barometer.mb))} ft`
-    : "–",
-);
-
-const densityAlt = computed(() =>
-  is.number(elevation.value)
-    ? `${Math.round(
-      densityAltitude(
-        elevation.value,
-        props.metar.barometer.mb,
-        props.metar.temperature.celsius,
-      ),
-    )} ft`
-    : "–",
-);
+const temperature = computed(() => props.metar.temperature?.celsius);
+const dewpoint = computed(() => props.metar.dewpoint?.celsius);
+const spread = computed(() => is.number(temperature.value) && is.number(dewpoint.value) ? temperature.value - dewpoint.value : null);
+const fogRisk = computed(() => spread.value !== null && spread.value <= FOG_RISK_SPREAD_C);
+const elevation = computed(() => props.airportInfo?.icao === props.metar.icao ? props.airportInfo.elevation : undefined);
+const pressureMb = computed(() => is.number(props.metar.barometer.mb) ? props.metar.barometer.mb : is.number(props.metar.barometer.hg) ? props.metar.barometer.hg * 33.8638866667 : undefined);
+const pressureAlt = computed(() => is.number(elevation.value) && is.number(pressureMb.value) ? `${Math.round(pressureAltitude(elevation.value, pressureMb.value))} ft` : "–");
+const densityAlt = computed(() => is.number(elevation.value) && is.number(pressureMb.value) && is.number(temperature.value) ? `${Math.round(densityAltitude(elevation.value, pressureMb.value, temperature.value))} ft` : "–");
 
 const rows = computed(() => [
-  { title: "Temp/dew point spread", value: `${processNumber(spread.value, 1)} ºC` },
+  { title: "Temp/dew point spread", value: spread.value === null ? "–" : `${processNumber(spread.value, 1)} ºC` },
   { title: "Pressure altitude", value: pressureAlt.value },
   { title: "Density altitude", value: densityAlt.value },
 ]);

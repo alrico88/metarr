@@ -1,22 +1,15 @@
-import is from "@sindresorhus/is";
-
 const TEN_MINUTES_IN_SECONDS = 600;
 
 export default defineCachedEventHandler(
   async (event) => {
-    const icao = getRouterParam(event, "icao");
+    const icao = validateIcao(getRouterParam(event, "icao"));
 
-    if (is.falsy(icao) || icao?.length > 4) {
-      throw createError({
-        statusCode: 400,
-        message: "Invalid ICAO code",
-      });
-    }
-
-    return { raw: await getTaf(icao as string) };
+    return { raw: await getTaf(icao) };
   },
   {
+    name: "airport-taf",
     swr: false,
+    getKey: event => validateIcao(getRouterParam(event, "icao")),
     maxAge: TEN_MINUTES_IN_SECONDS,
   },
 );

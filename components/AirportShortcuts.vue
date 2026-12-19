@@ -3,6 +3,7 @@ const props = defineProps<{
   title: string;
   icaos: readonly string[];
   emptyText: string;
+  summaries?: Map<string, StationSummary>;
   clearable?: boolean;
 }>();
 
@@ -26,9 +27,13 @@ u-card(:ui="{ body: 'p-4 sm:p-4' }")
       u-button.font-mono(
         :to="`/metar/${icao}`",
         variant="outline",
-        size="sm",
-        :label="icao"
+        size="sm"
       )
+        span.flex.items-center.gap-2
+          span.font-mono {{ icao }}
+          flight-category-badge(v-if="props.summaries?.get(icao)", :category="props.summaries.get(icao)!.flight_category")
+          span.text-xs.text-muted(v-if="props.summaries?.get(icao)?.wind_kt != null") {{ Math.round(props.summaries.get(icao)!.wind_kt!) }} kt
+          span.text-xs.text-muted(v-if="props.summaries?.get(icao)?.temp_c != null") {{ Math.round(props.summaries.get(icao)!.temp_c!) }}°C
       u-button(
         variant="outline",
         size="sm",

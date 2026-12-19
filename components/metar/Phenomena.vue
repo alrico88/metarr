@@ -10,7 +10,6 @@ u-card
 </template>
 
 <script setup lang="ts">
-import { get } from "es-toolkit/compat";
 import type { FieldDef } from "../DataTable.vue";
 
 const props = defineProps<{
@@ -31,7 +30,7 @@ function phenomenaFormatter(ph: string): string {
     IC: "Ice Crystals",
     GR: "Hail",
     GS: "Small Hail",
-    UP: "Unknow Precipitation",
+    UP: "Unknown Precipitation",
     FG: "Fog",
     VA: "Volcanic Ash",
     BR: "Mist",
@@ -53,9 +52,13 @@ function phenomenaFormatter(ph: string): string {
     DR: "Drifting",
     TS: "Thunderstorm",
     BL: "Blowing",
+    VC: "In the Vicinity",
+    RE: "Recent",
   };
 
-  return get(translationKeys, ph, ph);
+  const parts = ph.match(/^(\+|-|VC|RE)?(MI|PR|BC|DR|BL|SH|TS|FZ)?(RA|DZ|SN|SG|PL|IC|GR|GS|UP|FG|VA|BR|HZ|DU|FU|SA|PY|SQ|PO|DS|SS|FC)+$/);
+  if (!parts) return ph;
+  return [parts[1], parts[2], ...(parts[3]?.match(/RA|DZ|SN|SG|PL|IC|GR|GS|UP|FG|VA|BR|HZ|DU|FU|SA|PY|SQ|PO|DS|SS|FC/g) ?? [])].filter(Boolean).map(token => translationKeys[token as keyof typeof translationKeys] ?? token).join(" ");
 }
 
 const fields: FieldDef[] = [

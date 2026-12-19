@@ -14,7 +14,7 @@ const props = defineProps<{
   metar: IMetar;
 }>();
 
-const tempUnits = ref<"celsius" | "fahrenheit">("celsius");
+const tempUnits = useLocalStorage<"celsius" | "fahrenheit">("metarr:temperature-units", "celsius", { initOnMounted: true });
 
 const tempUnitsOpts = [
   {

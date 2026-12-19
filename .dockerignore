@@ -1,0 +1,11 @@
+.git
+node_modules
+.nuxt
+.output
+dist
+coverage
+.env*
+*.log
+.DS_Store
+.idea
+.vscode

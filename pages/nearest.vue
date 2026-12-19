@@ -1,11 +1,12 @@
 <template lang="pug">
 u-container
   .mb-2.flex.items-center.gap-2
-    u-select.w-24(:items="[10, 20, 30]", v-model="nearestAmount")
+    u-select.w-24(:items="[10, 20, 30]", v-model="nearestAmount", :loading="stationsLoading")
     h2.text-lg.font-bold Nearest METAR stations
   u-alert(v-if="loadingSome", color="primary", variant="subtle", title="Loading", icon="i-lucide-loader-circle", :ui="{ leadingIcon: 'animate-spin' }")
   u-alert(v-if="userPositionError", color="error", variant="subtle", title="Error getting coords. Did you allow geolocation?")
-  .flex.flex-col.gap-4(v-if="!loadingSome && userPosition")
+  u-alert(v-if="stationsError", color="error", variant="subtle", title="Could not load nearby stations", :actions="[{ label: 'Retry', onClick: () => refresh() }]")
+  .flex.flex-col.gap-4(v-if="userPosition")
     nearest-stations-map(
       :position="userPosition.coords",
       :stations="stations ?? []",
@@ -21,7 +22,7 @@ u-container
       template(#cell(bearing)="{ value }")
         .flex.items-center.justify-between.gap-2
           div {{ value }}
-          heading-arrow(:azimuth="asNum(value)")
+          heading-arrow(:azimuth="asNum(value)", :label="`Bearing ${value} degrees from your location`")
       template(#cell(flight_category)="{ value }")
         flight-category-badge(:category="asString(value)")
       template(#cell(metar)="{ value }")
@@ -49,6 +50,12 @@ const userPosition = ref<GeolocationPosition | null>(null);
 const userPositionError = ref(false);
 
 onNuxtReady(() => {
+  if (!navigator.geolocation) {
+    userPositionError.value = true;
+    coordsLoading.value = false;
+    return;
+  }
+
   navigator.geolocation.getCurrentPosition(
     (position) => {
       userPosition.value = position;
@@ -67,7 +74,8 @@ onNuxtReady(() => {
 
 const nearestAmount = ref(10);
 
-const { data: stations, pending: stationsLoading } = useAsyncData(
+const { data: stations, pending: stationsLoading, error: stationsError, refresh } = useAsyncData(
+  "nearest-stations",
   async () => {
     if (
       is.nullOrUndefined(userPosition.value)
@@ -108,6 +116,7 @@ const { data: stations, pending: stationsLoading } = useAsyncData(
   },
   {
     watch: [userPosition, nearestAmount],
+    server: false,
   },
 );
 
@@ -135,7 +144,7 @@ const fields: FieldDef[] = [
     label: "Distance",
     key: "nautical_miles",
     sortable: true,
-    formatter: d => processNumber(d as string).toString(),
+    formatter: d => is.number(d) ? processNumber(d).toString() : "–",
   },
   {
     label: "Category",
